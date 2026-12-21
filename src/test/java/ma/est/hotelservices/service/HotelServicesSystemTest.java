@@ -11,6 +11,7 @@ import ma.est.hotelservices.modele.Chambre;
 import ma.est.hotelservices.modele.Demande;
 import ma.est.hotelservices.modele.Reservation;
 
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -50,6 +51,7 @@ class HotelServicesSystemTest {
     // Test 1 : Parcours complet du client et de la réception.
 
     @Test
+    @DisplayName("Parcours complet client et réception")
     void parcoursCompletClientEtReception() {
 
         List<Chambre> chambres = List.of(chambre1, chambre2);
@@ -90,6 +92,7 @@ class HotelServicesSystemTest {
     // Test 2 : Une saisie invalide puis une chambre alternative.
 
     @Test
+    @DisplayName("Saisie invalide et recherche chambre alternative")
     void saisieInvalideEtRechercheChambreAlternative() {
 
         int capaciteInvalide =
@@ -118,6 +121,7 @@ class HotelServicesSystemTest {
     // Test 3 : Recherche dans 500 chambres en moins de 100 ms.
 
     @Test
+    @DisplayName("Recherche de 500 chambres en moins de 100 ms")
     void rechercheDe500ChambresEnMoinsDe100ms() {
 
         List<Chambre> chambres = new ArrayList<>();
