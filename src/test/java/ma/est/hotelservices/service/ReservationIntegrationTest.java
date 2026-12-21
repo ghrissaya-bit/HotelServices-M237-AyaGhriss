@@ -9,6 +9,7 @@ import ma.est.hotelservices.modele.Chambre;
 import ma.est.hotelservices.modele.Demande;
 import ma.est.hotelservices.modele.Reservation;
 
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -38,6 +39,7 @@ class ReservationIntegrationTest {
     }
 
     @Test
+    @DisplayName("Deux clients ne peuvent pas réserver la même chambre aux mêmes dates")
     void deuxClientsNePeuventPasReserverLaMemeChambreAuxMemesDates() {
 
         Reservation premiere = reservationService.reserver(
@@ -56,6 +58,7 @@ class ReservationIntegrationTest {
     }
 
     @Test
+    @DisplayName("Annulation permet une nouvelle réservation")
     void annulationPermetUneNouvelleReservation() {
 
         Reservation premiere = reservationService.reserver(
@@ -81,6 +84,7 @@ class ReservationIntegrationTest {
     }
 
     @Test
+    @DisplayName("Consultation respecte les droits des clients et de la réception")
     void consultationRespecteLesDroitsDesClientsEtDeLaReception() {
 
         Reservation reservationC01 = reservationService.reserver(

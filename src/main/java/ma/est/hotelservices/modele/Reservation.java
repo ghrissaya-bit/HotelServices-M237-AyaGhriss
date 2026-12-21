@@ -11,6 +11,7 @@ public class Reservation {
     private final LocalDate depart;
     private StatutReservation statut;
 
+    /** Crée une réservation confirmée. */
     public Reservation(String id, String idClient, String numeroChambre,
                        LocalDate arrivee, LocalDate depart) {
         this.id = id;
@@ -21,34 +22,42 @@ public class Reservation {
         this.statut = StatutReservation.CONFIRMEE;
     }
 
+    /** Retourne l'identifiant de la réservation. */
     public String getId() {
         return id;
     }
 
+    /** Retourne l'identifiant du client. */
     public String getIdClient() {
         return idClient;
     }
 
+    /** Retourne le numéro de la chambre réservée. */
     public String getNumeroChambre() {
         return numeroChambre;
     }
 
+    /** Retourne la date d'arrivée. */
     public LocalDate getArrivee() {
         return arrivee;
     }
 
+    /** Retourne la date de départ. */
     public LocalDate getDepart() {
         return depart;
     }
 
+    /** Retourne le statut de la réservation. */
     public StatutReservation getStatut() {
         return statut;
     }
 
+    /** Passe la réservation à l'état annulé. */
     public void annuler() {
         this.statut = StatutReservation.ANNULEE;
     }
 
+    /** Indique si la réservation appartient au client donné. */
     public boolean appartientA(String idClient) {
         return this.idClient.equals(idClient);
     }
@@ -59,6 +68,7 @@ public class Reservation {
                 && demande.getArrivee().isBefore(depart);
     }
 
+    /** Indique si la réservation bloque la chambre pour cette demande. */
     public boolean estEnConflit(Chambre chambre, Demande demande) {
         if (statut == StatutReservation.ANNULEE) {
             return false;

@@ -6,6 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.util.List;
 import ma.est.hotelservices.modele.Notification;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -19,6 +20,7 @@ class NotificationServiceTest {
     }
 
     @Test
+    @DisplayName("Simuler doit ajouter une notification")
     void simulerDoitAjouterUneNotification() {
         service.simuler("C01", "Confirmation R01");
 
@@ -31,6 +33,7 @@ class NotificationServiceTest {
     }
 
     @Test
+    @DisplayName("Liste des notifications doit être non modifiable")
     void listeNotificationsDoitEtreNonModifiable() {
         service.simuler("C01", "Confirmation R01");
 

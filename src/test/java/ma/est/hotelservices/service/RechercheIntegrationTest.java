@@ -11,6 +11,7 @@ import ma.est.hotelservices.modele.Chambre;
 import ma.est.hotelservices.modele.Demande;
 import ma.est.hotelservices.modele.Reservation;
 
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -53,6 +54,7 @@ class RechercheIntegrationTest {
     // Test 1 : Une chambre réservée ne doit plus apparaître.
 
     @Test
+    @DisplayName("Recherche affiche uniquement les chambres disponibles")
     void rechercheAfficheUniquementLesChambresDisponibles() {
 
         Reservation reservation = reservationService.reserver(
@@ -75,6 +77,7 @@ class RechercheIntegrationTest {
     // Test 2 : Après annulation, la chambre réapparaît.
 
     @Test
+    @DisplayName("Chambre réapparaît après annulation")
     void chambreReapparaitApresAnnulation() {
 
         Reservation reservation = reservationService.reserver(

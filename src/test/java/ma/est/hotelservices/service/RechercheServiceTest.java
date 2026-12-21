@@ -9,6 +9,7 @@ import java.util.List;
 import ma.est.hotelservices.modele.Chambre;
 import ma.est.hotelservices.modele.Demande;
 import ma.est.hotelservices.modele.Reservation;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 class RechercheServiceTest {
@@ -19,6 +20,7 @@ class RechercheServiceTest {
             new DisponibiliteService();
 
     @Test
+    @DisplayName("Seule la chambre sans conflit doit être retournée")
     void seuleLaChambreSansConflitDoitEtreRetournee() {
         Chambre ch101 = new Chambre("CH101", 2);
         Chambre ch102 = new Chambre("CH102", 4);
@@ -41,6 +43,7 @@ class RechercheServiceTest {
     }
 
     @Test
+    @DisplayName("Liste de chambres absente doit retourner une liste vide")
     void listeDeChambresAbsenteDoitRetournerUneListeVide() {
         Demande demande = new Demande(
                 LocalDate.of(2027, 6, 8),
@@ -53,6 +56,7 @@ class RechercheServiceTest {
     }
 
     @Test
+    @DisplayName("Disponibilité service nul doit retourner une liste vide")
     void disponibiliteServiceNulDoitRetournerUneListeVide() {
         Chambre chambre = new Chambre("CH101", 2);
 
@@ -67,11 +71,13 @@ class RechercheServiceTest {
     }
 
     @Test
+    @DisplayName("Convertir capacité valide doit retourner le nombre")
     void convertirCapaciteValideDoitRetournerLeNombre() {
         assertEquals(4, service.convertirCapacite("4"));
     }
 
     @Test
+    @DisplayName("Convertir capacité invalide doit retourner zéro")
     void convertirCapaciteInvalideDoitRetournerZero() {
         assertEquals(0, service.convertirCapacite("abc"));
     }

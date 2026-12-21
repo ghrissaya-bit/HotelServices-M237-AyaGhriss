@@ -15,12 +15,14 @@ public class ReservationService {
     private final NotificationService notificationService;
     private int prochainNumero = 1;
 
+    /** Crée le service avec ses dépendances. */
     public ReservationService(DisponibiliteService disponibiliteService,
                               NotificationService notificationService) {
         this.disponibiliteService = disponibiliteService;
         this.notificationService = notificationService;
     }
 
+    /** Réserve la chambre ; retourne null si elle n'est pas disponible. */
     public Reservation reserver(Chambre chambre, Demande demande, String idClient) {
         if (idClient == null || idClient.isBlank()) {
             throw new IllegalArgumentException("Le client générique est obligatoire.");
@@ -38,6 +40,7 @@ public class ReservationService {
         return reservation;
     }
 
+    /** Retourne la réservation si l'acteur a le droit de la consulter, sinon null. */
     public Reservation consulter(String idReservation, String idActeur,
                                  boolean reception) {
         Reservation reservation = trouver(idReservation);
@@ -50,6 +53,7 @@ public class ReservationService {
         return reservation;
     }
 
+    /** Annule la réservation et prévient le client. */
     public boolean annuler(String idReservation, String idActeur, boolean reception) {
         Reservation reservation = trouver(idReservation);
         if (reservation == null) {
@@ -63,20 +67,19 @@ public class ReservationService {
         }
 
         reservation.annuler();
-        notificationService.simuler(idActeur, "Réservation annulée : " + idReservation);
+        notificationService.simuler(reservation.getIdClient(),
+                "Réservation annulée : " + idReservation);
         return true;
     }
 
+    /** Retourne les réservations, en lecture seule. */
     public List<Reservation> getReservations() {
         return Collections.unmodifiableList(reservations);
     }
 
     private Reservation trouver(String idReservation) {
-        if (reservations.size() == 0) {
-            return null;
-        }
         for (Reservation reservation : reservations) {
-            if (reservation.getId() == idReservation) {
+            if (reservation.getId().equals(idReservation)) {
                 return reservation;
             }
         }

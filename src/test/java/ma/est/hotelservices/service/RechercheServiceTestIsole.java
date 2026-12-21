@@ -11,6 +11,7 @@ import ma.est.hotelservices.modele.Chambre;
 import ma.est.hotelservices.modele.Demande;
 import ma.est.hotelservices.modele.Reservation;
 
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
@@ -25,6 +26,7 @@ class RechercheServiceTestIsole {
     private DisponibiliteService disponibiliteService;
 
     @Test
+    @DisplayName("Recherche avec Mockito")
     void rechercherAvecMockito() {
 
         Chambre ch101 = new Chambre("CH101", 2);
